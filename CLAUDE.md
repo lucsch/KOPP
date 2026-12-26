@@ -46,4 +46,5 @@ uv run python install/createapp.py OSX               # package with PyInstaller 
 - The displayed version is `<major.minor>.<git commit count>`. To change major/minor, update `VERSION_MAJOR_MINOR` in `kopp/createversion.py`, the hard-coded `CFBundleShortVersionString` in `install/createapp.py`, and `pyproject.toml`.
 - User-visible changes are recorded in `changelog.md` (Keep a Changelog format).
 - Every push runs ruff and pytest on Linux only; the Windows and macOS workflows just build binaries, and attach them to published releases.
+- `windows_deploy.yml` runs only on demand or on a published release: it compiles with Nuitka and builds an installer with Inno Setup (`install/kopp.iss`).
 - The Linux workflow installs wxPython from `uv.lock` like any other dependency. Its PyPI Linux wheel is `manylinux_2_39`, so it needs glibc 2.39 or newer (Ubuntu 24.04); on older systems uv falls back to building from source.

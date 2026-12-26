@@ -95,13 +95,14 @@ Build outputs are written under `bin/`. The generated executable or application 
 
 ## Continuous Integration
 
-The project uses three GitHub Actions workflows:
+The project uses four GitHub Actions workflows:
 
 - Linux: runs on every push, installs development dependencies, runs Ruff, and runs the unit tests.
 - Windows: runs on every push and on published GitHub releases, builds the application, uploads the workflow artifact, and attaches the zip file to the release.
+- windows_deploy: runs only on demand (Actions tab, "Run workflow") and on published GitHub releases, compiles the application with Nuitka, builds an installer with Inno Setup (`install/kopp.iss`), and attaches `kopp-windows-setup.exe` to the release.
 - macOS: runs on every push and on published GitHub releases, builds the application, uploads the workflow artifact, and attaches the zip file to the release.
 
-The Windows and macOS workflows intentionally do not run unit tests; they focus on binary packaging.
+The Windows, windows_deploy and macOS workflows intentionally do not run unit tests; they focus on binary packaging.
 
 ## Project Layout
 
@@ -110,6 +111,7 @@ kopp/                 Application source code
 kopp/templates/       HTML templates used by the application
 test/                 Unit tests
 install/createapp.py  PyInstaller build helper
+install/kopp.iss      Inno Setup script for the Windows installer
 art/                  Application icons and artwork
 .github/workflows/    GitHub Actions workflows
 ```

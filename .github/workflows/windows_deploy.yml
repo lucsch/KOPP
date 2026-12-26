@@ -1,0 +1,96 @@
+name: windows_deploy
+
+# Compiled build (Nuitka) and installer (Inno Setup).
+# Slow, so it only runs on demand or when a release is published.
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      UV_PYTHON: "3.14"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the version number is the git commit count
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install Python
+        run: uv python install 3.14
+
+      - name: Install dependencies
+        run: uv sync --no-dev
+
+      - name: Generate version
+        shell: pwsh
+        run: |
+          uv run --no-dev python kopp/createversion.py version.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $version = uv run --no-dev python -c "from kopp.version import VERSION_MAJOR_MINOR, COMMIT_NUMBER; print(f'{VERSION_MAJOR_MINOR}.{COMMIT_NUMBER}')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "KOPP_VERSION=$version" >> $env:GITHUB_ENV
+
+      # wx._xml is imported by the wx.xrc C extension, Nuitka can't detect it.
+      - name: Compile with Nuitka
+        shell: pwsh
+        run: >
+          uv run --no-dev python -m nuitka
+          --mode=standalone
+          --python-flag=-m
+          --assume-yes-for-downloads
+          --msvc=latest
+          --include-module=wx._xml
+          --include-data-dir=kopp/templates=kopp/templates
+          --windows-console-mode=disable
+          --windows-icon-from-ico=art/kopp_icon.ico
+          --product-name=KOPP
+          --file-description=KOPP
+          --product-version=${{ env.KOPP_VERSION }}
+          --file-version=${{ env.KOPP_VERSION }}
+          --output-dir=bin/nuitka
+          --output-folder-name=KOPP
+          --output-filename=KOPP.exe
+          kopp
+
+      - name: Check that the application starts
+        shell: pwsh
+        run: |
+          $app = Start-Process bin/nuitka/KOPP.dist/KOPP.exe -PassThru
+          if ($app.WaitForExit(15000)) {
+            Write-Error "KOPP.exe stopped at startup (exit code $($app.ExitCode))"
+            exit 1
+          }
+          Stop-Process -Id $app.Id
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:KOPP_VERSION" install\kopp.iss
+          exit $LASTEXITCODE
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kopp-windows-setup
+          path: artifacts/kopp-windows-setup.exe
+          if-no-files-found: error
+
+      - name: Upload release artifact
+        if: github.event_name == 'release'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.event.release.tag_name }}" artifacts/kopp-windows-setup.exe --clobber

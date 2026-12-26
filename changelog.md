@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added 
 
 - Adding a new calculator Dialog for time manipulation, adding up any number of durations typed or pasted one per line (#9)
+- Adding a Windows installer, compiled with Nuitka
 
 ### Changed
 
