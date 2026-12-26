@@ -1,0 +1,17 @@
+// Project debug configurations. See https://zed.dev/docs/debugger for documentation.
+[
+  {
+    "label": "Debug : Kopp",
+    "adapter": "Debugpy",
+    "request": "launch",
+    "module": "kopp",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "python": "$ZED_WORKTREE_ROOT/.venv/bin/python",
+    "justMyCode": true,
+    "build": {
+      "command": "uv",
+      "args": ["run", "python", "kopp/createversion.py", "version.py"],
+      "cwd": "$ZED_WORKTREE_ROOT"
+    }
+  }
+]

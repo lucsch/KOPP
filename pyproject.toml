@@ -6,15 +6,16 @@ readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "jinja2>=3.1.6",
-    "numpy==2.5.4",
+    "nuitka>=4.4.4",
+    "numpy==2.5.5",
     "openpyxl>=3.1.5",
-    "peewee==4.5.3",
+    "peewee==4.5.4",
     "pyinstaller==6.22.3",
-    "wxpython==4.3.2",
+    "wxpython==4.4.0",
 ]
 
 [dependency-groups]
 dev = [
     "pytest==9.2.0",
-    "ruff==0.17.3",
+    "ruff==0.17.8",
 ]
