@@ -576,6 +576,8 @@ class FrameMain(wx.Frame):
         bmp_record_add = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.TOOLBAR_ADD_RECORD.format(bmp_color).encode('utf-8')).ConvertToScaledBitmap( size )
         bmp_graph = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.TOOLBAR_GRAPH.format(bmp_color).encode('utf-8')).ConvertToScaledBitmap( size )
         bmp_stat = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.TOOLBAR_STAT.format(bmp_color).encode('utf-8')).ConvertToScaledBitmap( size )
+        bmp_view_import = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.TOOLBAR_VIEW_IMPORT.format(bmp_color).encode('utf-8')).ConvertToScaledBitmap( size )
+        bmp_calculator = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.TOOLBAR_CALCULATOR.format(bmp_color).encode('utf-8')).ConvertToScaledBitmap( size )
 
         # create toolbar
         toolbar_style = wx.TB_HORIZONTAL
@@ -586,6 +588,8 @@ class FrameMain(wx.Frame):
         self.m_toolbar.AddTool(self.m_menui_rec_add.GetId(), "Add Record", bmp_record_add, "Add Record")
         self.m_toolbar.AddTool(self.m_menui_view_graph.GetId(), "Graph", bmp_graph, "Graph")
         self.m_toolbar.AddTool(self.m_menui_view_info.GetId(), "Info", bmp_stat, "Info")
+        self.m_toolbar.AddTool(self.m_menui_new_support_window.GetId(), "Import", bmp_view_import, "Import")
+        self.m_toolbar.AddTool(self.m_menui_calculator.GetId(), "Calculator", bmp_calculator, "Calculator")
         self.m_toolbar.AddStretchableSpace()
 
         self.m_ctrl_search = wx.SearchCtrl(self.m_toolbar, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
