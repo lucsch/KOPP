@@ -47,6 +47,7 @@ def test_get_type_of_line():
     assert importer._get_type_of_line("Solde piquet A-1") == InfoLineType.SOLDE_PIQUET_A_1
     assert importer._get_type_of_line("Unknown") == InfoLineType.UNKNOWN
 
+
 def test_process():
     importer = InfoDataImporter()
     assert not importer.process("")

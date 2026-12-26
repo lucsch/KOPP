@@ -8,7 +8,6 @@ _ = gettext.gettext
 
 
 class FrameCalculator(wx.Dialog):
-
     def __init__(self, parent):
         wx.Dialog.__init__(
             self,
@@ -29,7 +28,7 @@ class FrameCalculator(wx.Dialog):
         ]:
             ctrl.Bind(wx.EVT_SPINCTRL, self.on_update_results)
 
-    def on_update_results(self,event):
+    def on_update_results(self, event):
         h1 = self.m_ctrl_hour1_h.GetValue()
         m1 = self.m_ctrl_hour1_m.GetValue()
         h2 = self.m_ctrl_hour2_h.GetValue()
@@ -52,9 +51,7 @@ class FrameCalculator(wx.Dialog):
         fgSizer5.SetFlexibleDirection(wx.BOTH)
         fgSizer5.SetNonFlexibleGrowMode(wx.FLEX_GROWMODE_SPECIFIED)
 
-        self.m_staticText15 = wx.StaticText(
-            self, wx.ID_ANY, _("Hour 1 (H:M)"), wx.DefaultPosition, wx.DefaultSize, 0
-        )
+        self.m_staticText15 = wx.StaticText(self, wx.ID_ANY, _("Hour 1 (H:M)"), wx.DefaultPosition, wx.DefaultSize, 0)
         self.m_staticText15.Wrap(-1)
 
         fgSizer5.Add(self.m_staticText15, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
@@ -72,9 +69,7 @@ class FrameCalculator(wx.Dialog):
         )
         fgSizer5.Add(self.m_ctrl_hour1_h, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
-        self.m_staticText16 = wx.StaticText(
-            self, wx.ID_ANY, _(":"), wx.DefaultPosition, wx.DefaultSize, 0
-        )
+        self.m_staticText16 = wx.StaticText(self, wx.ID_ANY, _(":"), wx.DefaultPosition, wx.DefaultSize, 0)
         self.m_staticText16.Wrap(-1)
 
         fgSizer5.Add(self.m_staticText16, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
@@ -92,9 +87,7 @@ class FrameCalculator(wx.Dialog):
         )
         fgSizer5.Add(self.m_ctrl_hour1_m, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
-        self.m_staticText18 = wx.StaticText(
-            self, wx.ID_ANY, _("Hour 2 (H:M)"), wx.DefaultPosition, wx.DefaultSize, 0
-        )
+        self.m_staticText18 = wx.StaticText(self, wx.ID_ANY, _("Hour 2 (H:M)"), wx.DefaultPosition, wx.DefaultSize, 0)
         self.m_staticText18.Wrap(-1)
 
         fgSizer5.Add(self.m_staticText18, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
@@ -112,9 +105,7 @@ class FrameCalculator(wx.Dialog):
         )
         fgSizer5.Add(self.m_ctrl_hour2_h, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
-        self.m_staticText19 = wx.StaticText(
-            self, wx.ID_ANY, _(":"), wx.DefaultPosition, wx.DefaultSize, 0
-        )
+        self.m_staticText19 = wx.StaticText(self, wx.ID_ANY, _(":"), wx.DefaultPosition, wx.DefaultSize, 0)
         self.m_staticText19.Wrap(-1)
 
         fgSizer5.Add(self.m_staticText19, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
@@ -132,28 +123,20 @@ class FrameCalculator(wx.Dialog):
         )
         fgSizer5.Add(self.m_ctrl_hour2_m, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
-        self.m_staticText20 = wx.StaticText(
-            self, wx.ID_ANY, _("Total (H:M)"), wx.DefaultPosition, wx.DefaultSize, 0
-        )
+        self.m_staticText20 = wx.StaticText(self, wx.ID_ANY, _("Total (H:M)"), wx.DefaultPosition, wx.DefaultSize, 0)
         self.m_staticText20.Wrap(-1)
 
         fgSizer5.Add(self.m_staticText20, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_total_h = wx.TextCtrl(
-            self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, 0
-        )
+        self.m_ctrl_total_h = wx.TextCtrl(self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, 0)
         fgSizer5.Add(self.m_ctrl_total_h, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
-        self.m_staticText21 = wx.StaticText(
-            self, wx.ID_ANY, _(":"), wx.DefaultPosition, wx.DefaultSize, 0
-        )
+        self.m_staticText21 = wx.StaticText(self, wx.ID_ANY, _(":"), wx.DefaultPosition, wx.DefaultSize, 0)
         self.m_staticText21.Wrap(-1)
 
         fgSizer5.Add(self.m_staticText21, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_total_m = wx.TextCtrl(
-            self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, 0
-        )
+        self.m_ctrl_total_m = wx.TextCtrl(self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, 0)
         fgSizer5.Add(self.m_ctrl_total_m, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
         bSizer13.Add(fgSizer5, 1, wx.EXPAND, 5)

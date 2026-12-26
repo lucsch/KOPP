@@ -54,10 +54,7 @@ def test_database_migrates_legacy_records_without_piquet(tmp_path):
 
     database = Database(filename)
     try:
-        columns = [
-            row[1]
-            for row in database.db.execute_sql("PRAGMA table_info(records)").fetchall()
-        ]
+        columns = [row[1] for row in database.db.execute_sql("PRAGMA table_info(records)").fetchall()]
         record = Records.get_by_id(1)
         foreign_key_errors = database.db.execute_sql("PRAGMA foreign_key_check").fetchall()
         tagsmix_rows = database.db.execute_sql("SELECT record_id, tag_id FROM tagsmix").fetchall()

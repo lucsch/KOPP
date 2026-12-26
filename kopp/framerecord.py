@@ -9,6 +9,7 @@ from kopp.timeconverter import TimeConverter
 
 _ = gettext.gettext
 
+
 class FrameRecordData:
     def __init__(self):
         self.date = None
@@ -23,10 +24,16 @@ class FrameRecordData:
 
 
 class FrameRecord(wx.Dialog):
-
     def __init__(self, parent):
-        wx.Dialog.__init__(self, parent, id=wx.ID_ANY, title=_("Record"), pos=wx.DefaultPosition, size=wx.DefaultSize,
-                           style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(
+            self,
+            parent,
+            id=wx.ID_ANY,
+            title=_("Record"),
+            pos=wx.DefaultPosition,
+            size=wx.DefaultSize,
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
         self.data = FrameRecordData()
         self._create_controls()
         self._bind_events()
@@ -58,9 +65,13 @@ class FrameRecord(wx.Dialog):
     def TransferDataFromWindow(self):
         self.data.date = self.m_ctrl_date.GetValue()
         self.data.hr_done = TimeConverter.to_total_minutes(self.m_ctrl_hrd_h.GetValue(), self.m_ctrl_hrd_m.GetValue())
-        self.data.hr_increased = TimeConverter.to_total_minutes(self.m_ctrl_hri_h.GetValue(), self.m_ctrl_hri_m.GetValue())
+        self.data.hr_increased = TimeConverter.to_total_minutes(
+            self.m_ctrl_hri_h.GetValue(), self.m_ctrl_hri_m.GetValue()
+        )
         self.data.a_total = TimeConverter.to_total_minutes(self.m_ctrl_a_h.GetValue(), self.m_ctrl_a_m.GetValue())
-        self.data.piquet_total = TimeConverter.to_total_minutes(self.m_ctrl_piquet_h.GetValue(), self.m_ctrl_piquet_m.GetValue())
+        self.data.piquet_total = TimeConverter.to_total_minutes(
+            self.m_ctrl_piquet_h.GetValue(), self.m_ctrl_piquet_m.GetValue()
+        )
         self.data.vac_total = TimeConverter.to_total_minutes(self.m_ctrl_vac_h.GetValue(), self.m_ctrl_vac_m.GetValue())
         self.data.comment = self.m_ctrl_comment.GetValue()
         self.data.tags_id = self.get_checked_tag_ids()
@@ -181,8 +192,14 @@ class FrameRecord(wx.Dialog):
 
         bSizer4.Add(self.m_staticText1, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_date = wx.adv.DatePickerCtrl(self, wx.ID_ANY, wx.DefaultDateTime, wx.DefaultPosition,
-                                                 wx.DefaultSize, wx.adv.DP_DEFAULT | wx.adv.DP_DROPDOWN)
+        self.m_ctrl_date = wx.adv.DatePickerCtrl(
+            self,
+            wx.ID_ANY,
+            wx.DefaultDateTime,
+            wx.DefaultPosition,
+            wx.DefaultSize,
+            wx.adv.DP_DEFAULT | wx.adv.DP_DROPDOWN,
+        )
         bSizer4.Add(self.m_ctrl_date, 1, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
         bSizer3.Add(bSizer4, 0, wx.EXPAND, 5)
@@ -199,76 +216,122 @@ class FrameRecord(wx.Dialog):
         fgSizer1.SetFlexibleDirection(wx.BOTH)
         fgSizer1.SetNonFlexibleGrowMode(wx.FLEX_GROWMODE_SPECIFIED)
 
-        self.m_staticText2 = wx.StaticText(sbSizer1.GetStaticBox(), wx.ID_ANY, _("HR done: (H:M)"), wx.DefaultPosition,
-                                           wx.DefaultSize, 0)
+        self.m_staticText2 = wx.StaticText(
+            sbSizer1.GetStaticBox(), wx.ID_ANY, _("HR done: (H:M)"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         self.m_staticText2.Wrap(-1)
 
         fgSizer1.Add(self.m_staticText2, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_hrd_h = wx.SpinCtrl(sbSizer1.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                        wx.DefaultSize, wx.SP_ARROW_KEYS, -1000, 1000, 0)
+        self.m_ctrl_hrd_h = wx.SpinCtrl(
+            sbSizer1.GetStaticBox(),
+            wx.ID_ANY,
+            wx.EmptyString,
+            wx.DefaultPosition,
+            wx.DefaultSize,
+            wx.SP_ARROW_KEYS,
+            -1000,
+            1000,
+            0,
+        )
         fgSizer1.Add(self.m_ctrl_hrd_h, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
-        self.m_staticText3 = wx.StaticText(sbSizer1.GetStaticBox(), wx.ID_ANY, _(":"), wx.DefaultPosition,
-                                           wx.DefaultSize, 0)
+        self.m_staticText3 = wx.StaticText(
+            sbSizer1.GetStaticBox(), wx.ID_ANY, _(":"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         self.m_staticText3.Wrap(-1)
 
         fgSizer1.Add(self.m_staticText3, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_hrd_m = wx.SpinCtrl(sbSizer1.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                        wx.DefaultSize, wx.SP_ARROW_KEYS, -59, 59, 0)
+        self.m_ctrl_hrd_m = wx.SpinCtrl(
+            sbSizer1.GetStaticBox(),
+            wx.ID_ANY,
+            wx.EmptyString,
+            wx.DefaultPosition,
+            wx.DefaultSize,
+            wx.SP_ARROW_KEYS,
+            -59,
+            59,
+            0,
+        )
         fgSizer1.Add(self.m_ctrl_hrd_m, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
         fgSizer1.Add((0, 0), 1, wx.EXPAND, 5)
 
-        self.m_ctrl_btn_50 = wx.Button(sbSizer1.GetStaticBox(), wx.ID_ANY, _("+50%"), wx.DefaultPosition,
-                                       wx.DefaultSize, 0)
+        self.m_ctrl_btn_50 = wx.Button(
+            sbSizer1.GetStaticBox(), wx.ID_ANY, _("+50%"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         fgSizer1.Add(self.m_ctrl_btn_50, 0, wx.ALL | wx.EXPAND, 5)
 
         fgSizer1.Add((0, 0), 1, wx.EXPAND, 5)
 
-        self.m_ctrl_btn_25 = wx.Button(sbSizer1.GetStaticBox(), wx.ID_ANY, _("+25%"), wx.DefaultPosition,
-                                       wx.DefaultSize, 0)
+        self.m_ctrl_btn_25 = wx.Button(
+            sbSizer1.GetStaticBox(), wx.ID_ANY, _("+25%"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         fgSizer1.Add(self.m_ctrl_btn_25, 0, wx.ALL | wx.EXPAND, 5)
 
-        self.m_staticText4 = wx.StaticText(sbSizer1.GetStaticBox(), wx.ID_ANY, _("HR Increased (H:M):"),
-                                           wx.DefaultPosition, wx.DefaultSize, 0)
+        self.m_staticText4 = wx.StaticText(
+            sbSizer1.GetStaticBox(), wx.ID_ANY, _("HR Increased (H:M):"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         self.m_staticText4.Wrap(-1)
 
         fgSizer1.Add(self.m_staticText4, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_hri_h = wx.SpinCtrl(sbSizer1.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                        wx.DefaultSize, wx.SP_ARROW_KEYS, -1000, 1000, 0)
+        self.m_ctrl_hri_h = wx.SpinCtrl(
+            sbSizer1.GetStaticBox(),
+            wx.ID_ANY,
+            wx.EmptyString,
+            wx.DefaultPosition,
+            wx.DefaultSize,
+            wx.SP_ARROW_KEYS,
+            -1000,
+            1000,
+            0,
+        )
         fgSizer1.Add(self.m_ctrl_hri_h, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
-        self.m_staticText5 = wx.StaticText(sbSizer1.GetStaticBox(), wx.ID_ANY, _(":"), wx.DefaultPosition,
-                                           wx.DefaultSize, 0)
+        self.m_staticText5 = wx.StaticText(
+            sbSizer1.GetStaticBox(), wx.ID_ANY, _(":"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         self.m_staticText5.Wrap(-1)
 
         fgSizer1.Add(self.m_staticText5, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_hri_m = wx.SpinCtrl(sbSizer1.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                        wx.DefaultSize, wx.SP_ARROW_KEYS, -59, 59, 0)
+        self.m_ctrl_hri_m = wx.SpinCtrl(
+            sbSizer1.GetStaticBox(),
+            wx.ID_ANY,
+            wx.EmptyString,
+            wx.DefaultPosition,
+            wx.DefaultSize,
+            wx.SP_ARROW_KEYS,
+            -59,
+            59,
+            0,
+        )
         fgSizer1.Add(self.m_ctrl_hri_m, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
-        self.m_staticText7 = wx.StaticText(sbSizer1.GetStaticBox(), wx.ID_ANY, _("HR Total (H:M) :"),
-                                           wx.DefaultPosition, wx.DefaultSize, 0)
+        self.m_staticText7 = wx.StaticText(
+            sbSizer1.GetStaticBox(), wx.ID_ANY, _("HR Total (H:M) :"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         self.m_staticText7.Wrap(-1)
 
         fgSizer1.Add(self.m_staticText7, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_hrtot_h = wx.TextCtrl(sbSizer1.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                          wx.DefaultSize, wx.TE_READONLY)
+        self.m_ctrl_hrtot_h = wx.TextCtrl(
+            sbSizer1.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, wx.TE_READONLY
+        )
         fgSizer1.Add(self.m_ctrl_hrtot_h, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
-        self.m_staticText8 = wx.StaticText(sbSizer1.GetStaticBox(), wx.ID_ANY, _(":"), wx.DefaultPosition,
-                                           wx.DefaultSize, 0)
+        self.m_staticText8 = wx.StaticText(
+            sbSizer1.GetStaticBox(), wx.ID_ANY, _(":"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         self.m_staticText8.Wrap(-1)
 
         fgSizer1.Add(self.m_staticText8, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_hrtot_m = wx.TextCtrl(sbSizer1.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                          wx.DefaultSize, wx.TE_READONLY)
+        self.m_ctrl_hrtot_m = wx.TextCtrl(
+            sbSizer1.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, wx.TE_READONLY
+        )
         fgSizer1.Add(self.m_ctrl_hrtot_m, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
         sbSizer1.Add(fgSizer1, 1, wx.EXPAND, 5)
@@ -283,24 +346,44 @@ class FrameRecord(wx.Dialog):
         fgSizer2.SetFlexibleDirection(wx.BOTH)
         fgSizer2.SetNonFlexibleGrowMode(wx.FLEX_GROWMODE_SPECIFIED)
 
-        self.m_staticText9 = wx.StaticText(sbSizer2.GetStaticBox(), wx.ID_ANY, _("A Total (H:M):"), wx.DefaultPosition,
-                                           wx.DefaultSize, 0)
+        self.m_staticText9 = wx.StaticText(
+            sbSizer2.GetStaticBox(), wx.ID_ANY, _("A Total (H:M):"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         self.m_staticText9.Wrap(-1)
 
         fgSizer2.Add(self.m_staticText9, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_a_h = wx.SpinCtrl(sbSizer2.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                      wx.DefaultSize, wx.SP_ARROW_KEYS, -1000, 1000, 0)
+        self.m_ctrl_a_h = wx.SpinCtrl(
+            sbSizer2.GetStaticBox(),
+            wx.ID_ANY,
+            wx.EmptyString,
+            wx.DefaultPosition,
+            wx.DefaultSize,
+            wx.SP_ARROW_KEYS,
+            -1000,
+            1000,
+            0,
+        )
         fgSizer2.Add(self.m_ctrl_a_h, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
-        self.m_staticText10 = wx.StaticText(sbSizer2.GetStaticBox(), wx.ID_ANY, _(":"), wx.DefaultPosition,
-                                            wx.DefaultSize, 0)
+        self.m_staticText10 = wx.StaticText(
+            sbSizer2.GetStaticBox(), wx.ID_ANY, _(":"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         self.m_staticText10.Wrap(-1)
 
         fgSizer2.Add(self.m_staticText10, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_a_m = wx.SpinCtrl(sbSizer2.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                      wx.DefaultSize, wx.SP_ARROW_KEYS, -59, 59, 0)
+        self.m_ctrl_a_m = wx.SpinCtrl(
+            sbSizer2.GetStaticBox(),
+            wx.ID_ANY,
+            wx.EmptyString,
+            wx.DefaultPosition,
+            wx.DefaultSize,
+            wx.SP_ARROW_KEYS,
+            -59,
+            59,
+            0,
+        )
         fgSizer2.Add(self.m_ctrl_a_m, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
         sbSizer2.Add(fgSizer2, 1, wx.EXPAND, 5)
@@ -315,24 +398,44 @@ class FrameRecord(wx.Dialog):
         fgSizerPiquet.SetFlexibleDirection(wx.BOTH)
         fgSizerPiquet.SetNonFlexibleGrowMode(wx.FLEX_GROWMODE_SPECIFIED)
 
-        self.m_staticTextPiquet = wx.StaticText(sbSizerPiquet.GetStaticBox(), wx.ID_ANY, _("Piquet Total (H:M):"),
-                                                wx.DefaultPosition, wx.DefaultSize, 0)
+        self.m_staticTextPiquet = wx.StaticText(
+            sbSizerPiquet.GetStaticBox(), wx.ID_ANY, _("Piquet Total (H:M):"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         self.m_staticTextPiquet.Wrap(-1)
 
         fgSizerPiquet.Add(self.m_staticTextPiquet, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_piquet_h = wx.SpinCtrl(sbSizerPiquet.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                           wx.DefaultSize, wx.SP_ARROW_KEYS, -1000, 1000, 0)
+        self.m_ctrl_piquet_h = wx.SpinCtrl(
+            sbSizerPiquet.GetStaticBox(),
+            wx.ID_ANY,
+            wx.EmptyString,
+            wx.DefaultPosition,
+            wx.DefaultSize,
+            wx.SP_ARROW_KEYS,
+            -1000,
+            1000,
+            0,
+        )
         fgSizerPiquet.Add(self.m_ctrl_piquet_h, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
-        self.m_staticTextPiquetSep = wx.StaticText(sbSizerPiquet.GetStaticBox(), wx.ID_ANY, _(":"),
-                                                   wx.DefaultPosition, wx.DefaultSize, 0)
+        self.m_staticTextPiquetSep = wx.StaticText(
+            sbSizerPiquet.GetStaticBox(), wx.ID_ANY, _(":"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         self.m_staticTextPiquetSep.Wrap(-1)
 
         fgSizerPiquet.Add(self.m_staticTextPiquetSep, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_piquet_m = wx.SpinCtrl(sbSizerPiquet.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                           wx.DefaultSize, wx.SP_ARROW_KEYS, -59, 59, 0)
+        self.m_ctrl_piquet_m = wx.SpinCtrl(
+            sbSizerPiquet.GetStaticBox(),
+            wx.ID_ANY,
+            wx.EmptyString,
+            wx.DefaultPosition,
+            wx.DefaultSize,
+            wx.SP_ARROW_KEYS,
+            -59,
+            59,
+            0,
+        )
         fgSizerPiquet.Add(self.m_ctrl_piquet_m, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
         sbSizerPiquet.Add(fgSizerPiquet, 1, wx.EXPAND, 5)
@@ -347,24 +450,44 @@ class FrameRecord(wx.Dialog):
         fgSizer21.SetFlexibleDirection(wx.BOTH)
         fgSizer21.SetNonFlexibleGrowMode(wx.FLEX_GROWMODE_SPECIFIED)
 
-        self.m_staticText91 = wx.StaticText(sbSizer21.GetStaticBox(), wx.ID_ANY, _("Vac Total (H:M):"),
-                                            wx.DefaultPosition, wx.DefaultSize, 0)
+        self.m_staticText91 = wx.StaticText(
+            sbSizer21.GetStaticBox(), wx.ID_ANY, _("Vac Total (H:M):"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         self.m_staticText91.Wrap(-1)
 
         fgSizer21.Add(self.m_staticText91, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_vac_h = wx.SpinCtrl(sbSizer21.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                        wx.DefaultSize, wx.SP_ARROW_KEYS, -1000, 1000, 0)
+        self.m_ctrl_vac_h = wx.SpinCtrl(
+            sbSizer21.GetStaticBox(),
+            wx.ID_ANY,
+            wx.EmptyString,
+            wx.DefaultPosition,
+            wx.DefaultSize,
+            wx.SP_ARROW_KEYS,
+            -1000,
+            1000,
+            0,
+        )
         fgSizer21.Add(self.m_ctrl_vac_h, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
-        self.m_staticText101 = wx.StaticText(sbSizer21.GetStaticBox(), wx.ID_ANY, _(":"), wx.DefaultPosition,
-                                             wx.DefaultSize, 0)
+        self.m_staticText101 = wx.StaticText(
+            sbSizer21.GetStaticBox(), wx.ID_ANY, _(":"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         self.m_staticText101.Wrap(-1)
 
         fgSizer21.Add(self.m_staticText101, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.m_ctrl_vac_m = wx.SpinCtrl(sbSizer21.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                        wx.DefaultSize, wx.SP_ARROW_KEYS, -59, 59, 0)
+        self.m_ctrl_vac_m = wx.SpinCtrl(
+            sbSizer21.GetStaticBox(),
+            wx.ID_ANY,
+            wx.EmptyString,
+            wx.DefaultPosition,
+            wx.DefaultSize,
+            wx.SP_ARROW_KEYS,
+            -59,
+            59,
+            0,
+        )
         fgSizer21.Add(self.m_ctrl_vac_m, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.EXPAND, 5)
 
         sbSizer21.Add(fgSizer21, 1, wx.EXPAND, 5)
@@ -373,8 +496,9 @@ class FrameRecord(wx.Dialog):
 
         sbSizer7 = wx.StaticBoxSizer(wx.StaticBox(self, wx.ID_ANY, _("Comment")), wx.VERTICAL)
 
-        self.m_ctrl_comment = wx.TextCtrl(sbSizer7.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                          wx.DefaultSize, wx.TE_MULTILINE)
+        self.m_ctrl_comment = wx.TextCtrl(
+            sbSizer7.GetStaticBox(), wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, wx.TE_MULTILINE
+        )
         sbSizer7.Add(self.m_ctrl_comment, 1, wx.ALL | wx.EXPAND, 5)
 
         bSizer6.Add(sbSizer7, 1, wx.EXPAND | wx.ALL, 5)
@@ -384,12 +508,14 @@ class FrameRecord(wx.Dialog):
         sbSizer6 = wx.StaticBoxSizer(wx.StaticBox(self, wx.ID_ANY, _("Tags")), wx.VERTICAL)
 
         m_ctrl_list_tagsChoices = []
-        self.m_ctrl_list_tags = wx.CheckListBox(sbSizer6.GetStaticBox(), wx.ID_ANY, wx.DefaultPosition, wx.DefaultSize,
-                                                m_ctrl_list_tagsChoices, 0)
+        self.m_ctrl_list_tags = wx.CheckListBox(
+            sbSizer6.GetStaticBox(), wx.ID_ANY, wx.DefaultPosition, wx.DefaultSize, m_ctrl_list_tagsChoices, 0
+        )
         sbSizer6.Add(self.m_ctrl_list_tags, 1, wx.ALL | wx.EXPAND, 5)
 
-        self.m_ctrl_btn_tag = wx.Button(sbSizer6.GetStaticBox(), wx.ID_ANY, _("Add..."), wx.DefaultPosition,
-                                        wx.DefaultSize, 0)
+        self.m_ctrl_btn_tag = wx.Button(
+            sbSizer6.GetStaticBox(), wx.ID_ANY, _("Add..."), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         sbSizer6.Add(self.m_ctrl_btn_tag, 0, wx.ALL | wx.ALIGN_RIGHT, 5)
 
         bSizer5.Add(sbSizer6, 1, wx.ALL | wx.EXPAND, 5)
@@ -398,21 +524,15 @@ class FrameRecord(wx.Dialog):
 
         bSizer14 = wx.BoxSizer(wx.HORIZONTAL)
 
-        self.m_ctrl_btn_calculator = wx.Button(
-            self, wx.ID_ANY, _("Calculator"), wx.DefaultPosition, wx.DefaultSize, 0
-        )
+        self.m_ctrl_btn_calculator = wx.Button(self, wx.ID_ANY, _("Calculator"), wx.DefaultPosition, wx.DefaultSize, 0)
         bSizer14.Add(self.m_ctrl_btn_calculator, 0, wx.ALL, 5)
 
         bSizer14.Add((0, 0), 1, wx.EXPAND, 5)
 
-        self.m_ctrl_btn_cancel = wx.Button(
-            self, wx.ID_CANCEL, _("Cancel"), wx.DefaultPosition, wx.DefaultSize, 0
-        )
+        self.m_ctrl_btn_cancel = wx.Button(self, wx.ID_CANCEL, _("Cancel"), wx.DefaultPosition, wx.DefaultSize, 0)
         bSizer14.Add(self.m_ctrl_btn_cancel, 0, wx.ALL, 5)
 
-        self.m_ctrl_btn_save = wx.Button(
-            self, wx.ID_SAVE, _("Save"), wx.DefaultPosition, wx.DefaultSize, 0
-        )
+        self.m_ctrl_btn_save = wx.Button(self, wx.ID_SAVE, _("Save"), wx.DefaultPosition, wx.DefaultSize, 0)
         bSizer14.Add(self.m_ctrl_btn_save, 0, wx.ALL, 5)
 
         bSizer3.Add(bSizer14, 0, wx.EXPAND | wx.ALL, 5)

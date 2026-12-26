@@ -49,10 +49,7 @@ class RecordTotalsCalculator:
                 return RecordTotals()
 
             if record.date is None:
-                query = query.where(
-                    Records.date.is_null(True)
-                    & (Records.record_id <= record.record_id)
-                )
+                query = query.where(Records.date.is_null(True) & (Records.record_id <= record.record_id))
             else:
                 query = query.where(
                     Records.date.is_null(True)

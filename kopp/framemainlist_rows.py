@@ -4,6 +4,7 @@ from typing import ClassVar
 
 class MainListViewData:
     """Main records list column names and widths."""
+
     # Annotation explicite pour indiquer une variable de classe globale
     column_info: ClassVar[OrderedDict[str, int]] = OrderedDict(
         [
@@ -16,6 +17,7 @@ class MainListViewData:
             ("Comment", 200),
         ]
     )
+
 
 class MainListRows:
     def __init__(self):
@@ -38,7 +40,7 @@ class MainListRows:
             if not self._has_row(row) or not self._has_column(column):
                 return ""
             return self.rows[row]["values"][column]
-        except (KeyError, IndexError):
+        except KeyError, IndexError:
             return ""
 
     def set_value(self, value, row, column):
@@ -80,11 +82,7 @@ class MainListRows:
         return values[:column_count]
 
     def _get_negative_columns(self, values):
-        return {
-            column: values[column].startswith("-")
-            for column in (1, 2, 3, 4)
-            if column < len(values)
-        }
+        return {column: values[column].startswith("-") for column in (1, 2, 3, 4) if column < len(values)}
 
     def _has_row(self, row):
         return 0 <= row < len(self.rows)

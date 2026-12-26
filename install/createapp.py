@@ -4,15 +4,16 @@ import os
 import subprocess
 import sys
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from kopp.createversion import GitVersion
 
 ACTIVE_PLATEFORM = ["Windows", "Linux", "OSX"]
 ICON_BASE_NAME = "kopp_icon"
 
+
 class CreateApp:
     def __init__(self, plateform="OSX"):
-        if (plateform not in ACTIVE_PLATEFORM):
+        if plateform not in ACTIVE_PLATEFORM:
             raise ValueError(f"plateform must be one of {ACTIVE_PLATEFORM!r}.")
 
         self.basepath = os.path.join(os.path.dirname(__file__), "..")
@@ -58,7 +59,7 @@ class CreateApp:
         data_source = os.path.join(self.basepath, "kopp", "templates")
         data_dest = os.pathsep + "templates"
         mode = "--onefile"
-        if self.plateform == ACTIVE_PLATEFORM[2]: ## OSX
+        if self.plateform == ACTIVE_PLATEFORM[2]:  ## OSX
             mode = "--onedir"
         command = [
             "pyi-makespec",
@@ -69,7 +70,8 @@ class CreateApp:
             f"-nkopp_{self.m_commit_number}",
             f"--icon={self.iconfile}",
             f"--add-data={data_source}{data_dest}",
-            os.path.join(self.basepath, "kopp", "__main__.py")]
+            os.path.join(self.basepath, "kopp", "__main__.py"),
+        ]
         print(command)
         try:
             p = subprocess.Popen(command, cwd=self.binpath)
@@ -91,8 +93,7 @@ class CreateApp:
 
         # run pyinstaller with fipro.spec
         try:
-            p = subprocess.Popen(
-                ["pyinstaller", f"kopp_{self.m_commit_number}.spec", "-y"], cwd=self.binpath)
+            p = subprocess.Popen(["pyinstaller", f"kopp_{self.m_commit_number}.spec", "-y"], cwd=self.binpath)
             p.wait()
         except subprocess.SubprocessError as e:
             print(f"Error running pyinstaller: {e}")
@@ -106,13 +107,13 @@ class CreateApp:
             print(f"Error details: {e}")
             return False
 
+
 ##########################################################
 # Main function, parse command line arguments
 ##########################################################
-if __name__ == '__main__':
+if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        'plateform', help="choose a plateform. Supported values are : " + ", ".join(ACTIVE_PLATEFORM))
+    parser.add_argument("plateform", help="choose a plateform. Supported values are : " + ", ".join(ACTIVE_PLATEFORM))
     args = parser.parse_args()
 
     myApp = CreateApp(plateform=args.plateform)

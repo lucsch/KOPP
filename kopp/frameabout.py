@@ -8,10 +8,16 @@ from kopp.version import BRANCH_NAME, COMMIT_ID, COMMIT_NUMBER, VERSION_MAJOR_MI
 
 
 class FrameAbout(wx.Dialog):
-
     def __init__(self, parent, program_name):
-        wx.Dialog.__init__(self, parent, id=wx.ID_ANY, title="About", pos=wx.DefaultPosition, size=wx.DefaultSize,
-                           style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        wx.Dialog.__init__(
+            self,
+            parent,
+            id=wx.ID_ANY,
+            title="About",
+            pos=wx.DefaultPosition,
+            size=wx.DefaultSize,
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
 
         self._create_controls(program_name + f" v{VERSION_MAJOR_MINOR}")
 
@@ -35,8 +41,9 @@ class FrameAbout(wx.Dialog):
         self.m_staticText2 = wx.StaticText(self, wx.ID_ANY, program_name, wx.DefaultPosition, wx.DefaultSize, 0)
         b_sizer8.Add(self.m_staticText2, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 5)
 
-        self.m_textCtrl3 = wx.TextCtrl(self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.Size(400, 150),
-                                       wx.TE_MULTILINE)
+        self.m_textCtrl3 = wx.TextCtrl(
+            self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.Size(400, 150), wx.TE_MULTILINE
+        )
         b_sizer8.Add(self.m_textCtrl3, 1, wx.EXPAND | wx.ALL, 5)
 
         self.m_staticText3 = wx.StaticText(self, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize)
@@ -51,8 +58,9 @@ class FrameAbout(wx.Dialog):
 
         # append bitmap
         bmp_size = wx.Size(64, 64)
-        my_bitmap = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.ICON_MAIN.encode('utf-8')).ConvertToScaledBitmap(
-            bmp_size)
+        my_bitmap = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.ICON_MAIN.encode("utf-8")).ConvertToScaledBitmap(
+            bmp_size
+        )
         self.m_bitmap1.SetBitmap(my_bitmap)
 
         # change font and compute minimum size for text

@@ -31,10 +31,16 @@ _ = gettext.gettext
 
 
 class FrameMain(wx.Frame):
-
     def __init__(self, parent):
-        wx.Frame.__init__(self, parent, id=wx.ID_ANY, title=PROG_NAME, pos=wx.DefaultPosition,
-                          size=wx.Size(1000, 600), style=wx.DEFAULT_FRAME_STYLE | wx.TAB_TRAVERSAL)
+        wx.Frame.__init__(
+            self,
+            parent,
+            id=wx.ID_ANY,
+            title=PROG_NAME,
+            pos=wx.DefaultPosition,
+            size=wx.Size(1000, 600),
+            style=wx.DEFAULT_FRAME_STYLE | wx.TAB_TRAVERSAL,
+        )
 
         self.m_support_windows = []
         self.m_status_bar = self.CreateStatusBar(3, wx.STB_DEFAULT_STYLE, wx.ID_ANY)
@@ -49,7 +55,9 @@ class FrameMain(wx.Frame):
         # set titlebar icon
         icon = wx.Icon()
         icon_size = wx.Size(16, 16)
-        bmp_main = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.ICON_MAIN.encode("utf-8")).ConvertToScaledBitmap(icon_size)
+        bmp_main = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.ICON_MAIN.encode("utf-8")).ConvertToScaledBitmap(
+            icon_size
+        )
         icon.CopyFromBitmap(bmp_main)
         self.SetIcon(icon)
 
@@ -99,15 +107,19 @@ class FrameMain(wx.Frame):
 
     def on_open_project(self, event):
         with wx.FileDialog(
-                self, _("Open Project"),defaultDir="",defaultFile="",
-                wildcard="Kopp project files (*.kdb)|*.kdb|All files (*.*)|*.*",
-                style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST) as dlg:
+            self,
+            _("Open Project"),
+            defaultDir="",
+            defaultFile="",
+            wildcard="Kopp project files (*.kdb)|*.kdb|All files (*.*)|*.*",
+            style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
+        ) as dlg:
             if dlg.ShowModal() != wx.ID_OK:
                 return
             filename = dlg.GetPath()
             self.open_project(filename)
 
-    def open_project(self, filename:str):
+    def open_project(self, filename: str):
         if not self.m_prj_database.open_project(filename):
             wx.MessageBox(_("Failed to open project {}").format(filename), _("Error"), wx.OK | wx.ICON_ERROR)
             return
@@ -126,9 +138,14 @@ class FrameMain(wx.Frame):
             default_dir = os.path.dirname(self.m_prj_database.database_filename)
             default_file = os.path.basename(self.m_prj_database.database_filename)
 
-        with wx.FileDialog(self,_("Save Project"),defaultDir=default_dir,defaultFile=default_file,
-                wildcard="Kopp project files (*.kdb)|*.kdb|All files (*.*)|*.*",
-                           style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT) as fileDialog:
+        with wx.FileDialog(
+            self,
+            _("Save Project"),
+            defaultDir=default_dir,
+            defaultFile=default_file,
+            wildcard="Kopp project files (*.kdb)|*.kdb|All files (*.*)|*.*",
+            style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT,
+        ) as fileDialog:
             if fileDialog.ShowModal() != wx.ID_OK:
                 return
             filename = fileDialog.GetPath()
@@ -173,8 +190,7 @@ class FrameMain(wx.Frame):
         frame.data.vac_total = record.vac or 0
         frame.data.comment = record.comment or ""
         frame.data.tags_id = [
-            tag_mix.tag.id
-            for tag_mix in Tagsmix.select(Tagsmix, Tags).join(Tags).where(Tagsmix.record == record)
+            tag_mix.tag.id for tag_mix in Tagsmix.select(Tagsmix, Tags).join(Tags).where(Tagsmix.record == record)
         ]
         frame.TransferDataToWindow()
 
@@ -376,12 +392,7 @@ class FrameMain(wx.Frame):
         ]
 
     def _format_record_tags(self, record):
-        tags = (
-            Tags.select()
-            .join(Tagsmix)
-            .where(Tagsmix.record == record)
-            .order_by(Tags.desc)
-        )
+        tags = Tags.select().join(Tagsmix).where(Tagsmix.record == record).order_by(Tags.desc)
         return ", ".join(tag.desc for tag in tags)
 
     def _format_minutes(self, total_minutes):
@@ -493,18 +504,21 @@ class FrameMain(wx.Frame):
         self.m_menui_file_new = wx.MenuItem(self.m_menu_file, wx.ID_NEW, _("New"), wx.EmptyString, wx.ITEM_NORMAL)
         self.m_menu_file.Append(self.m_menui_file_new)
 
-        self.m_menui_file_open = wx.MenuItem(self.m_menu_file, wx.ID_OPEN, _("Open...") + "\t" + "Ctrl+O",
-                                             wx.EmptyString, wx.ITEM_NORMAL)
+        self.m_menui_file_open = wx.MenuItem(
+            self.m_menu_file, wx.ID_OPEN, _("Open...") + "\t" + "Ctrl+O", wx.EmptyString, wx.ITEM_NORMAL
+        )
         self.m_menu_file.Append(self.m_menui_file_open)
 
-        self.m_menui_file_save = wx.MenuItem(self.m_menu_file, wx.ID_ANY, _("Save as...") + "\t" + "Ctrl+S",
-                                             wx.EmptyString, wx.ITEM_NORMAL)
+        self.m_menui_file_save = wx.MenuItem(
+            self.m_menu_file, wx.ID_ANY, _("Save as...") + "\t" + "Ctrl+S", wx.EmptyString, wx.ITEM_NORMAL
+        )
         self.m_menu_file.Append(self.m_menui_file_save)
 
         self.m_menu_file.AppendSeparator()
 
-        self.m_menui_settings = wx.MenuItem(self.m_menu_file, wx.ID_ANY, _("Settings...") + "\t" + "Ctrl+,",
-                                            wx.EmptyString, wx.ITEM_NORMAL)
+        self.m_menui_settings = wx.MenuItem(
+            self.m_menu_file, wx.ID_ANY, _("Settings...") + "\t" + "Ctrl+,", wx.EmptyString, wx.ITEM_NORMAL
+        )
         self.m_menu_file.Append(self.m_menui_settings)
 
         self.m_menu_file.AppendSeparator()
@@ -515,51 +529,64 @@ class FrameMain(wx.Frame):
         self.m_menubar.Append(self.m_menu_file, _("&File"))
 
         self.m_menu_rec = wx.Menu()
-        self.m_menui_rec_add = wx.MenuItem(self.m_menu_rec, wx.ID_ANY, _("Add...") + "\t" + "Ctrl+N", wx.EmptyString,
-                                           wx.ITEM_NORMAL)
+        self.m_menui_rec_add = wx.MenuItem(
+            self.m_menu_rec, wx.ID_ANY, _("Add...") + "\t" + "Ctrl+N", wx.EmptyString, wx.ITEM_NORMAL
+        )
         self.m_menu_rec.Append(self.m_menui_rec_add)
 
         self.m_menui_rec_delete = wx.MenuItem(self.m_menu_rec, wx.ID_ANY, _("Delete"), wx.EmptyString, wx.ITEM_NORMAL)
         self.m_menu_rec.Append(self.m_menui_rec_delete)
 
-        self.m_menui_rec_edit = wx.MenuItem(self.m_menu_rec, wx.ID_ANY, _("Edit...") + "\t" + "ENTER",
-                                            wx.EmptyString, wx.ITEM_NORMAL)
+        self.m_menui_rec_edit = wx.MenuItem(
+            self.m_menu_rec, wx.ID_ANY, _("Edit...") + "\t" + "ENTER", wx.EmptyString, wx.ITEM_NORMAL
+        )
         self.m_menu_rec.Append(self.m_menui_rec_edit)
 
         self.m_menu_rec.AppendSeparator()
 
-        self.m_menui_rec_export_xlsx = wx.MenuItem( self.m_menu_rec, wx.ID_ANY, _("Export to xlsx..."), wx.EmptyString, wx.ITEM_NORMAL )
-        self.m_menu_rec.Append( self.m_menui_rec_export_xlsx )
+        self.m_menui_rec_export_xlsx = wx.MenuItem(
+            self.m_menu_rec, wx.ID_ANY, _("Export to xlsx..."), wx.EmptyString, wx.ITEM_NORMAL
+        )
+        self.m_menu_rec.Append(self.m_menui_rec_export_xlsx)
 
         self.m_menubar.Append(self.m_menu_rec, _("Records"))
 
         self.m_menu_view = wx.Menu()
-        self.m_menui_view_info = wx.MenuItem(self.m_menu_view, wx.ID_ANY, _("Info window") + "\t" + "Ctrl+I",
-                                             wx.EmptyString, wx.ITEM_CHECK)
+        self.m_menui_view_info = wx.MenuItem(
+            self.m_menu_view, wx.ID_ANY, _("Info window") + "\t" + "Ctrl+I", wx.EmptyString, wx.ITEM_CHECK
+        )
         self.m_menu_view.Append(self.m_menui_view_info)
         self.m_menui_view_info.Check(True)
 
-        self.m_menui_view_graph = wx.MenuItem(self.m_menu_view, wx.ID_ANY,_("Graph Window...") + "\t" + "Ctrl+G",wx.EmptyString,wx.ITEM_CHECK)
+        self.m_menui_view_graph = wx.MenuItem(
+            self.m_menu_view, wx.ID_ANY, _("Graph Window...") + "\t" + "Ctrl+G", wx.EmptyString, wx.ITEM_CHECK
+        )
         self.m_menu_view.Append(self.m_menui_view_graph)
         self.m_menui_view_graph.Check(True)
 
         self.m_menu_view.AppendSeparator()
 
-        self.m_menui_new_support_window = wx.MenuItem(self.m_menu_view, wx.ID_ANY, _("New support window...") + "\t" + "Ctrl+V", wx.EmptyString, wx.ITEM_NORMAL)
+        self.m_menui_new_support_window = wx.MenuItem(
+            self.m_menu_view, wx.ID_ANY, _("New support window...") + "\t" + "Ctrl+V", wx.EmptyString, wx.ITEM_NORMAL
+        )
         self.m_menu_view.Append(self.m_menui_new_support_window)
 
-        self.m_menui_calculator = wx.MenuItem(self.m_menu_view, wx.ID_ANY, _("Calculator...") + "\t" + "Ctrl+K", wx.EmptyString, wx.ITEM_NORMAL)
+        self.m_menui_calculator = wx.MenuItem(
+            self.m_menu_view, wx.ID_ANY, _("Calculator...") + "\t" + "Ctrl+K", wx.EmptyString, wx.ITEM_NORMAL
+        )
         self.m_menu_view.Append(self.m_menui_calculator)
 
         self.m_menubar.Append(self.m_menu_view, _("View"))
 
         self.m_menui_help = wx.Menu()
-        self.m_menui_help_about = wx.MenuItem(self.m_menui_help, wx.ID_ABOUT, _("About"), wx.EmptyString,
-                                              wx.ITEM_NORMAL)
+        self.m_menui_help_about = wx.MenuItem(
+            self.m_menui_help, wx.ID_ABOUT, _("About"), wx.EmptyString, wx.ITEM_NORMAL
+        )
         self.m_menui_help.Append(self.m_menui_help_about)
 
-        self.m_menui_help_web = wx.MenuItem(self.m_menui_help, wx.ID_ANY, _("Website..."), wx.EmptyString,
-                                            wx.ITEM_NORMAL)
+        self.m_menui_help_web = wx.MenuItem(
+            self.m_menui_help, wx.ID_ANY, _("Website..."), wx.EmptyString, wx.ITEM_NORMAL
+        )
         self.m_menui_help.Append(self.m_menui_help_web)
 
         self.m_menubar.Append(self.m_menui_help, _("Help"))
@@ -573,11 +600,21 @@ class FrameMain(wx.Frame):
             bmp_color = "#FFFFFF"
         size = wx.Size(24, 24)
 
-        bmp_record_add = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.TOOLBAR_ADD_RECORD.format(bmp_color).encode('utf-8')).ConvertToScaledBitmap( size )
-        bmp_graph = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.TOOLBAR_GRAPH.format(bmp_color).encode('utf-8')).ConvertToScaledBitmap( size )
-        bmp_stat = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.TOOLBAR_STAT.format(bmp_color).encode('utf-8')).ConvertToScaledBitmap( size )
-        bmp_view_import = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.TOOLBAR_VIEW_IMPORT.format(bmp_color).encode('utf-8')).ConvertToScaledBitmap( size )
-        bmp_calculator = wx.svg.SVGimage.CreateFromBytes(BitmapGeneral.TOOLBAR_CALCULATOR.format(bmp_color).encode('utf-8')).ConvertToScaledBitmap( size )
+        bmp_record_add = wx.svg.SVGimage.CreateFromBytes(
+            BitmapGeneral.TOOLBAR_ADD_RECORD.format(bmp_color).encode("utf-8")
+        ).ConvertToScaledBitmap(size)
+        bmp_graph = wx.svg.SVGimage.CreateFromBytes(
+            BitmapGeneral.TOOLBAR_GRAPH.format(bmp_color).encode("utf-8")
+        ).ConvertToScaledBitmap(size)
+        bmp_stat = wx.svg.SVGimage.CreateFromBytes(
+            BitmapGeneral.TOOLBAR_STAT.format(bmp_color).encode("utf-8")
+        ).ConvertToScaledBitmap(size)
+        bmp_view_import = wx.svg.SVGimage.CreateFromBytes(
+            BitmapGeneral.TOOLBAR_VIEW_IMPORT.format(bmp_color).encode("utf-8")
+        ).ConvertToScaledBitmap(size)
+        bmp_calculator = wx.svg.SVGimage.CreateFromBytes(
+            BitmapGeneral.TOOLBAR_CALCULATOR.format(bmp_color).encode("utf-8")
+        ).ConvertToScaledBitmap(size)
 
         # create toolbar
         toolbar_style = wx.TB_HORIZONTAL
@@ -592,13 +629,13 @@ class FrameMain(wx.Frame):
         self.m_toolbar.AddTool(self.m_menui_calculator.GetId(), "Calculator", bmp_calculator, "Calculator")
         self.m_toolbar.AddStretchableSpace()
 
-        self.m_ctrl_search = wx.SearchCtrl(self.m_toolbar, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                           wx.Size(300, -1), style=wx.TE_PROCESS_ENTER)
+        self.m_ctrl_search = wx.SearchCtrl(
+            self.m_toolbar, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.Size(300, -1), style=wx.TE_PROCESS_ENTER
+        )
         self.m_ctrl_search.ShowSearchButton(True)
         self.m_ctrl_search.ShowCancelButton(True)
         self.m_toolbar.AddControl(self.m_ctrl_search)
         self.m_toolbar.Realize()
-
 
     def _create_controls(self):
         self.SetSizeHints(wx.DefaultSize, wx.DefaultSize)
@@ -610,10 +647,7 @@ class FrameMain(wx.Frame):
 
         self.m_aui_manager.AddPane(
             self.m_list,
-            wx.aui.AuiPaneInfo()
-            .Name("records")
-            .CenterPane()
-            .PaneBorder(False),
+            wx.aui.AuiPaneInfo().Name("records").CenterPane().PaneBorder(False),
         )
         self.m_aui_manager.AddPane(
             self.m_info,

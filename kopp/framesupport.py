@@ -9,20 +9,28 @@ from kopp.infodataimporter import InfoData, InfoDataImporter
 
 _ = gettext.gettext
 
-class FrameSupport ( wx.Frame ):
 
-    def __init__( self, parent ):
-        wx.Frame.__init__ ( self, parent, id = wx.ID_ANY, title = _("Support"), pos = wx.DefaultPosition, size = wx.Size( 500,300 ), style = wx.DEFAULT_FRAME_STYLE|wx.TAB_TRAVERSAL )
+class FrameSupport(wx.Frame):
+    def __init__(self, parent):
+        wx.Frame.__init__(
+            self,
+            parent,
+            id=wx.ID_ANY,
+            title=_("Support"),
+            pos=wx.DefaultPosition,
+            size=wx.Size(500, 300),
+            style=wx.DEFAULT_FRAME_STYLE | wx.TAB_TRAVERSAL,
+        )
 
         self.m_info_data = InfoData()
-        self.html_template = load_html_template('support.html')
+        self.html_template = load_html_template("support.html")
 
         self._create_controls()
         self._update_html()
 
         self.Bind(wx.EVT_BUTTON, self.on_button_import_clipboard, id=self.m_btn_import_clipboard.GetId())
 
-    def on_button_import_clipboard( self, event):
+    def on_button_import_clipboard(self, event):
         # open the clipboard and check if it content string
         if not wx.TheClipboard.IsOpened():  # may crash, otherwise
             do = wx.TextDataObject()
@@ -62,8 +70,9 @@ class FrameSupport ( wx.Frame ):
         self.m_panel_info = wx.Panel(self.m_notebook1, wx.ID_ANY, wx.DefaultPosition, wx.DefaultSize, wx.TAB_TRAVERSAL)
         bSizer11 = wx.BoxSizer(wx.VERTICAL)
 
-        self.m_ctrl_html = wx.html.HtmlWindow(self.m_panel_info, wx.ID_ANY, wx.DefaultPosition, wx.DefaultSize,
-                                              wx.html.HW_SCROLLBAR_NEVER)
+        self.m_ctrl_html = wx.html.HtmlWindow(
+            self.m_panel_info, wx.ID_ANY, wx.DefaultPosition, wx.DefaultSize, wx.html.HW_SCROLLBAR_NEVER
+        )
         self.m_ctrl_html.SetMinSize(wx.Size(300, 140))
         bSizer11.Add(self.m_ctrl_html, 1, wx.ALL | wx.EXPAND, 5)
 
@@ -72,8 +81,9 @@ class FrameSupport ( wx.Frame ):
         self.m_panel_raw = wx.Panel(self.m_notebook1, wx.ID_ANY, wx.DefaultPosition, wx.DefaultSize, wx.TAB_TRAVERSAL)
         bSizer12 = wx.BoxSizer(wx.VERTICAL)
 
-        self.m_ctrl_textctrl = wx.TextCtrl(self.m_panel_raw, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition,
-                                           wx.DefaultSize, wx.TE_MULTILINE)
+        self.m_ctrl_textctrl = wx.TextCtrl(
+            self.m_panel_raw, wx.ID_ANY, wx.EmptyString, wx.DefaultPosition, wx.DefaultSize, wx.TE_MULTILINE
+        )
         self.m_ctrl_textctrl.SetMinSize(wx.Size(300, 140))
         bSizer12.Add(self.m_ctrl_textctrl, 1, wx.ALL | wx.EXPAND, 5)
 
@@ -82,8 +92,9 @@ class FrameSupport ( wx.Frame ):
 
         bSizer10.Add(self.m_notebook1, 1, wx.EXPAND | wx.ALL, 5)
 
-        self.m_btn_import_clipboard = wx.Button(self.m_panel1, wx.ID_ANY, _("Import clipboard"), wx.DefaultPosition,
-                                                wx.DefaultSize, 0)
+        self.m_btn_import_clipboard = wx.Button(
+            self.m_panel1, wx.ID_ANY, _("Import clipboard"), wx.DefaultPosition, wx.DefaultSize, 0
+        )
         bSizer10.Add(self.m_btn_import_clipboard, 0, wx.ALL, 5)
 
         self.m_panel1.SetSizer(bSizer10)

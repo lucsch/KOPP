@@ -33,14 +33,13 @@ class InfoData:
 
 
 class InfoDataImporter:
-
     HOURS_PER_DAY = 8
     MINUTES_PER_HOUR = 60
 
     def __init__(self):
         self.m_data = InfoData()
 
-    def process(self, text_to_import : str) -> bool:
+    def process(self, text_to_import: str) -> bool:
         if text_to_import == "":
             return False
 
@@ -58,13 +57,16 @@ class InfoDataImporter:
 
         # process the text line by line. and get the type of line (_get_type_of_line).
         for index, line in enumerate(lines):
-
             if self._get_type_of_line(line) == InfoLineType.ANNUALISATION:
-                self.m_data.a_hours, self.m_data.a_minutes = TimeConverter.from_total_minutes(self._get_minutes_from_line(lines[index + 1]))
+                self.m_data.a_hours, self.m_data.a_minutes = TimeConverter.from_total_minutes(
+                    self._get_minutes_from_line(lines[index + 1])
+                )
                 something_imported = True
 
             if self._get_type_of_line(line) == InfoLineType.SOLDE_VACANCES:
-                self.m_data.vac_hours, self.m_data.vac_minutes = TimeConverter.from_total_minutes(self._get_minutes_from_line(lines[index + 1]))
+                self.m_data.vac_hours, self.m_data.vac_minutes = TimeConverter.from_total_minutes(
+                    self._get_minutes_from_line(lines[index + 1])
+                )
                 something_imported = True
 
             if self._get_type_of_line(line) == InfoLineType.SOLDE_HS:
@@ -92,9 +94,9 @@ class InfoDataImporter:
         return True
 
     def _get_minutes_from_line(self, line: str) -> int:
-        """ Convert a numeric line into a number. The line may be formatted as follows:
-            112h10m : meaning 112 hours and 10 minutes, which will be converted to 112*60 + 10 = 6730 minutes
-            13,50j : meaning 13 days and 50% of a day, which will be converted to 13*8*60 + 0.5*8*60 = 6480 minutes
+        """Convert a numeric line into a number. The line may be formatted as follows:
+        112h10m : meaning 112 hours and 10 minutes, which will be converted to 112*60 + 10 = 6730 minutes
+        13,50j : meaning 13 days and 50% of a day, which will be converted to 13*8*60 + 0.5*8*60 = 6480 minutes
         """
         cleaned_line = line.strip()
 
@@ -114,14 +116,14 @@ class InfoDataImporter:
         return 0
 
     def _get_type_of_line(self, line: str):
-        """ Convert a line into a type. following values are supported:
-            Annualisation
-            Solde Vacances
-            Solde HS
-            Solde HS A-1
-            Solde piquet
-            Solde piquet A-1
-            The function returns an enumeration of the type of line.
+        """Convert a line into a type. following values are supported:
+        Annualisation
+        Solde Vacances
+        Solde HS
+        Solde HS A-1
+        Solde piquet
+        Solde piquet A-1
+        The function returns an enumeration of the type of line.
         """
         line_types = {
             "Annualisation": InfoLineType.ANNUALISATION,

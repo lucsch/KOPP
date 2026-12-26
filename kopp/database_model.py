@@ -13,9 +13,11 @@ from peewee import (
 # and linking the database file later via parameters.
 database_proxy = Proxy()
 
+
 class BaseModel(Model):
     class Meta:
         database = database_proxy
+
 
 # Table 'records'
 class Records(BaseModel):
@@ -29,7 +31,8 @@ class Records(BaseModel):
     comment = CharField(null=True)
 
     class Meta:
-        table_name = 'records'
+        table_name = "records"
+
 
 # Table 'tags'
 class Tags(BaseModel):
@@ -37,14 +40,15 @@ class Tags(BaseModel):
     desc = CharField(null=True)
 
     class Meta:
-        table_name = 'tags'
+        table_name = "tags"
+
 
 # Table 'tagsmix' (Junction table for Many-to-Many relationship)
 class Tagsmix(BaseModel):
-    record = ForeignKeyField(Records, backref='tags_mix', column_name='record_id', field='record_id')
-    tag = ForeignKeyField(Tags, backref='records_mix', column_name='tag_id', field='id')
+    record = ForeignKeyField(Records, backref="tags_mix", column_name="record_id", field="record_id")
+    tag = ForeignKeyField(Tags, backref="records_mix", column_name="tag_id", field="id")
 
     class Meta:
-        table_name = 'tagsmix'
+        table_name = "tagsmix"
         # Creates a composite primary key to avoid duplicate record-tag pairs
-        primary_key = CompositeKey('record', 'tag')
+        primary_key = CompositeKey("record", "tag")

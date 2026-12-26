@@ -6,7 +6,9 @@ from subprocess import CalledProcessError, check_output
 class GitVersion:
     """Generate a file with Git Version info"""
 
-    def __init__(self, ):
+    def __init__(
+        self,
+    ):
 
         # Change this var when changing between major / minor version!
         self.VERSION_MAJOR_MINOR = "1.3"
@@ -14,7 +16,8 @@ class GitVersion:
         self.m_commit_id = self.__compute_git_command(["git", "describe", "--always", "--dirty=+"])[:-1].decode("utf-8")
         self.m_commit_number = self.__compute_git_command(["git", "rev-list", "HEAD", "--count"])[:-1].decode("utf-8")
         self.m_branch_name = self.__compute_git_command(["git", "rev-parse", "--abbrev-ref", "HEAD"])[:-1].decode(
-            "utf-8")
+            "utf-8"
+        )
         self.m_dirpath = os.path.dirname(__file__)
 
     def __compute_git_command(self, commandlist):
@@ -34,19 +37,19 @@ class GitVersion:
 # DO NOT MODIFY!
 # ---------------------------------------------------
 """)
-            file.write("PROG_NAME = \"""KOPP\"""\n")
-            file.write("COMMIT_ID = \"" + self.m_commit_id + '"\n')
-            file.write("COMMIT_NUMBER = \"" + self.m_commit_number + '"\n')
-            file.write("BRANCH_NAME = \"" + self.m_branch_name + '"\n')
-            file.write("VERSION_MAJOR_MINOR = \"" + self.VERSION_MAJOR_MINOR + '"\n')
+            file.write('PROG_NAME = "KOPP"\n')
+            file.write('COMMIT_ID = "' + self.m_commit_id + '"\n')
+            file.write('COMMIT_NUMBER = "' + self.m_commit_number + '"\n')
+            file.write('BRANCH_NAME = "' + self.m_branch_name + '"\n')
+            file.write('VERSION_MAJOR_MINOR = "' + self.VERSION_MAJOR_MINOR + '"\n')
 
 
 ##########################################################
 # Main function, parse command line arguments
 ##########################################################
-if __name__ == '__main__':
+if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument('name', help='filename (using relative path is possible)')
+    parser.add_argument("name", help="filename (using relative path is possible)")
     args = parser.parse_args()
     my_gitversion = GitVersion()
     my_gitversion.write_to_file(args.name)

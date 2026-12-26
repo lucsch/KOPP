@@ -7,13 +7,16 @@ from kopp.database_model import Records, Tags, Tagsmix, database_proxy
 
 
 class Database:
-    def __init__(self, database_filename:str):
+    def __init__(self, database_filename: str):
         self.database_filename = database_filename
-        db = SqliteDatabase(self.database_filename, pragmas={
-            # 'journal_mode': 'wal',  # Allow readers while writer active. (generate multiple wal and shm files)
-            'cache_size': -64000,  # 64 MB page cache.
-            'foreign_keys': 1,  # Enforce FK constraints.
-        })
+        db = SqliteDatabase(
+            self.database_filename,
+            pragmas={
+                # 'journal_mode': 'wal',  # Allow readers while writer active. (generate multiple wal and shm files)
+                "cache_size": -64000,  # 64 MB page cache.
+                "foreign_keys": 1,  # Enforce FK constraints.
+            },
+        )
         database_proxy.initialize(db)
 
         db.connect()
@@ -88,10 +91,10 @@ class ProjectDatabase:
     def new_project(self):
         """Create a new project database in memory"""
         self.close_project()
-        self.database = Database(':memory:')
+        self.database = Database(":memory:")
         self.database_filename = None
 
-    def open_project(self, database_filename:str) -> bool:
+    def open_project(self, database_filename: str) -> bool:
         if not database_filename:
             return False
 
@@ -103,7 +106,7 @@ class ProjectDatabase:
         self.database_filename = database_filename
         return True
 
-    def save_project(self, database_filename:str) -> bool:
+    def save_project(self, database_filename: str) -> bool:
         """Open a direct sqlite connection to the database file and copy the database to the file"""
         import wx
 

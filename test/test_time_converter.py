@@ -58,6 +58,7 @@ def test_to_total_minutes_rejects_non_integers(hours, minutes):
     with pytest.raises(TypeError):
         TimeConverter.to_total_minutes(hours, minutes)
 
+
 @pytest.mark.parametrize("total_minutes", [1.5, "90"])
 def test_from_total_minutes_rejects_non_integer(total_minutes):
     with pytest.raises(TypeError):

@@ -19,5 +19,6 @@ class KoppApp(wx.App):
         self.SetTopWindow(dlg)
         return True
 
+
 app = KoppApp()
 app.MainLoop()
