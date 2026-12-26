@@ -93,16 +93,6 @@ uv run python install/createapp.py Linux
 
 Build outputs are written under `bin/`. The generated executable or application bundle name includes the Git commit count, for example `kopp_31`.
 
-## Linux and wxPython
-
-wxPython Linux wheels are platform-specific. On Ubuntu 24.04 with Python 3.14, the CI workflow installs the matching wheel directly from the wxPython extras repository:
-
-```bash
-uv pip install https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-24.04/wxpython-4.2.5-cp314-cp314-linux_x86_64.whl
-```
-
-This avoids building wxPython from source during CI.
-
 ## Continuous Integration
 
 The project uses three GitHub Actions workflows:

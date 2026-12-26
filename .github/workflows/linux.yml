@@ -27,15 +27,9 @@ jobs:
       - name: Install dependencies
         run: >
           uv sync --group dev
-          --no-install-package wxpython
-
-      - name: Install wxPython wheel
-        run: >
-          uv pip install -U
-          https://github.com/wxWidgets/Phoenix/releases/download/wxPython-4.3.2/wxpython-4.3.2+ubuntu2404-cp314-cp314-linux_x86_64.whl
 
       - name: Run ruff
-        run: uv run --no-sync ruff check .
+        run: uv run ruff check .
 
       - name: Run unit tests
-        run: uv run --no-sync pytest
+        run: uv run  pytest
