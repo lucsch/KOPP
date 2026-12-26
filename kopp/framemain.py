@@ -537,9 +537,9 @@ class FrameMain(wx.Frame):
         self.m_menui_rec_delete = wx.MenuItem(self.m_menu_rec, wx.ID_ANY, _("Delete"), wx.EmptyString, wx.ITEM_NORMAL)
         self.m_menu_rec.Append(self.m_menui_rec_delete)
 
-        self.m_menui_rec_edit = wx.MenuItem(
-            self.m_menu_rec, wx.ID_ANY, _("Edit...") + "\t" + "ENTER", wx.EmptyString, wx.ITEM_NORMAL
-        )
+        # No ENTER accelerator: on macOS it would steal the key from text controls in other windows.
+        # The record list already handles Enter through EVT_DATAVIEW_ITEM_ACTIVATED.
+        self.m_menui_rec_edit = wx.MenuItem(self.m_menu_rec, wx.ID_ANY, _("Edit..."), wx.EmptyString, wx.ITEM_NORMAL)
         self.m_menu_rec.Append(self.m_menui_rec_edit)
 
         self.m_menu_rec.AppendSeparator()

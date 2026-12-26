@@ -39,10 +39,10 @@ class FrameGraph(wx.Panel):
         parent,
         id=wx.ID_ANY,
         pos=wx.DefaultPosition,
-        size=wx.Size(500, 300),
+        size=wx.Size(500, 300),  # noqa: B008
         style=wx.TAB_TRAVERSAL,
         name=wx.EmptyString,
-    ):  # noqa: B008
+    ):
         wx.Panel.__init__(self, parent, id=id, pos=pos, size=size, style=style, name=name)
 
         self._create_controls()
