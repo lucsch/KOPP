@@ -415,9 +415,9 @@ class FrameMain(wx.Frame):
         if isinstance(value, datetime):
             return value
         if isinstance(value, date):
-            return datetime(value.year, value.month, value.day)  # noqa: DTZ001
+            return datetime(value.year, value.month, value.day)
         if isinstance(value, wx.DateTime) and value.IsValid():
-            return datetime(value.GetYear(), value.GetMonth() + 1, value.GetDay())  # noqa: DTZ001
+            return datetime(value.GetYear(), value.GetMonth() + 1, value.GetDay())
         return None
 
     def _datetime_to_wx_date(self, value):
