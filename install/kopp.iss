@@ -1,9 +1,12 @@
 ; Inno Setup script for the Windows installer.
 ; Packages the Nuitka output (bin\nuitka\KOPP.dist), see .github/workflows/windows_deploy.yml
-; Usage: ISCC.exe /DAppVersion=1.3.72 install\kopp.iss
+; Usage: ISCC.exe /DAppVersion=1.3.72 /DCommitNumber=72 install\kopp.iss
 
 #ifndef AppVersion
   #error AppVersion is not defined, use /DAppVersion=x.y.z
+#endif
+#ifndef CommitNumber
+  #error CommitNumber is not defined, use /DCommitNumber=z
 #endif
 
 [Setup]
@@ -27,7 +30,7 @@ WizardStyle=modern
 Compression=lzma2
 SolidCompression=yes
 OutputDir=..\artifacts
-OutputBaseFilename=kopp-windows-setup
+OutputBaseFilename=kopp-windows-setup_{#CommitNumber}
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"

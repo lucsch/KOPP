@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 90
     env:
       UV_PYTHON: "3.14"
+      NUITKA_CACHE_DIR: ${{ github.workspace }}/.nuitka-cache
 
     steps:
       - name: Checkout
@@ -42,7 +43,25 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $version = uv run --no-dev python -c "from kopp.version import VERSION_MAJOR_MINOR, COMMIT_NUMBER; print(f'{VERSION_MAJOR_MINOR}.{COMMIT_NUMBER}')"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $commitNumber = $version.Split('.')[-1]
           "KOPP_VERSION=$version" >> $env:GITHUB_ENV
+          "KOPP_COMMIT_NUMBER=$commitNumber" >> $env:GITHUB_ENV
+          "KOPP_SETUP=kopp-windows-setup_$commitNumber.exe" >> $env:GITHUB_ENV
+
+      # Compiled C files, module analysis and downloaded tools. The compiler
+      # detection cache is left out: it holds paths that change with the runner image.
+      - name: Restore Nuitka cache
+        id: nuitka-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ${{ env.NUITKA_CACHE_DIR }}/clcache
+            ${{ env.NUITKA_CACHE_DIR }}/module-cache
+            ${{ env.NUITKA_CACHE_DIR }}/downloads
+          key: nuitka-${{ runner.os }}-${{ hashFiles('uv.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            nuitka-${{ runner.os }}-${{ hashFiles('uv.lock') }}-
+            nuitka-${{ runner.os }}-
 
       # wx._xml is imported by the wx.xrc C extension, Nuitka can't detect it.
       - name: Compile with Nuitka
@@ -66,6 +85,18 @@ jobs:
           --output-filename=KOPP.exe
           kopp
 
+      # Saved right after compiling, so a failure in a later step doesn't lose it.
+      # Not saved for releases: a cache created on a tag can't be read by other runs.
+      - name: Save Nuitka cache
+        if: github.event_name != 'release'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ${{ env.NUITKA_CACHE_DIR }}/clcache
+            ${{ env.NUITKA_CACHE_DIR }}/module-cache
+            ${{ env.NUITKA_CACHE_DIR }}/downloads
+          key: ${{ steps.nuitka-cache.outputs.cache-primary-key }}
+
       - name: Check that the application starts
         shell: pwsh
         run: |
@@ -79,18 +110,18 @@ jobs:
       - name: Build installer
         shell: pwsh
         run: |
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:KOPP_VERSION" install\kopp.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:KOPP_VERSION" "/DCommitNumber=$env:KOPP_COMMIT_NUMBER" install\kopp.iss
           exit $LASTEXITCODE
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: kopp-windows-setup
-          path: artifacts/kopp-windows-setup.exe
+          path: artifacts/${{ env.KOPP_SETUP }}
           if-no-files-found: error
 
       - name: Upload release artifact
         if: github.event_name == 'release'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "${{ github.event.release.tag_name }}" artifacts/kopp-windows-setup.exe --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" "artifacts/${{ env.KOPP_SETUP }}" --clobber
