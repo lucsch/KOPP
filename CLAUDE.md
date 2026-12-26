@@ -20,7 +20,7 @@ uv run python install/createapp.py OSX               # package with PyInstaller 
 
 ## Architecture
 
-**UI and logic are kept apart so logic can be tested without wx.** `frame*.py` modules hold the wx classes. Logic lives in wx-free modules (`database*.py`, `record_totals.py`, `timeconverter.py`, `infodataimporter.py`, `xlsx_exporter.py`, `framemainlist_rows.py`), and the tests import only those. `framemainlist_rows.py` is the plain-Python data behind the wx `DataViewIndexListModel` in `framemainlist.py`. `ProjectDatabase.save_project` imports wx inside the function for the same reason.
+**UI and logic are kept apart so logic can be tested without wx.** `frame*.py` modules hold the wx classes. Logic lives in wx-free modules (`database*.py`, `record_totals.py`, `timeconverter.py`, `durationparser.py`, `infodataimporter.py`, `xlsx_exporter.py`, `framemainlist_rows.py`), and the tests import only those. `framemainlist_rows.py` is the plain-Python data behind the wx `DataViewIndexListModel` in `framemainlist.py`. `ProjectDatabase.save_project` imports wx inside the function for the same reason.
 
 **One global database binding.** The Peewee models bind to `database_proxy`, which each `Database(filename)` re-initializes. Queries such as `Records.select()` therefore always hit the most recently opened project, and only one can be active. Tests use a `Database(":memory:")` fixture.
 

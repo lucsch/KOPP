@@ -11,7 +11,7 @@ from kopp.bitmaps import BitmapGeneral
 from kopp.database import ProjectDatabase
 from kopp.database_model import Records, Tags, Tagsmix
 from kopp.frameabout import FrameAbout
-from kopp.framecaclulator import FrameCalculator
+from kopp.framecalculator import FrameCalculator
 from kopp.framegraph import FrameGraph
 from kopp.frameinfo import FrameInfo
 from kopp.framemainlist import FrameMainListView

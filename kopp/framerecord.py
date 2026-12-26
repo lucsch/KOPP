@@ -4,7 +4,7 @@ import wx
 import wx.adv
 
 from kopp.database_model import Tags
-from kopp.framecaclulator import FrameCalculator
+from kopp.framecalculator import FrameCalculator
 from kopp.timeconverter import TimeConverter
 
 _ = gettext.gettext
