@@ -6,16 +6,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [v1.4.XX] 
+## [v1.4.92] - 2026-12-27 
 
 ### Added 
 
-- Adding a new calculator Dialog for time manipulation, adding up any number of durations typed or pasted one per line (#9)
-- Adding a Windows installer, compiled with Nuitka
+- Adding a calculator dialog (Ctrl+K) adding up durations typed or pasted one per line, also available when editing a record (#9, #12)
+- Adding toolbar buttons for the import window (#10) and the calculator (#11)
+- Adding a Windows installer, compiled with Nuitka (#13)
 
 ### Changed
 
+- Updating libraries, including wxPython 4.4.0 and peewee 4.5.5
+
 ### Fixed
+
+- On macOS, the Enter key is no longer intercepted by the "Edit..." menu when typing in other windows
 
 ## [v1.3.72] - 2026-08-07
 
@@ -57,8 +62,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [v1.0.38] - 2026-07-12
 
 First release
-
-
-
-
-
